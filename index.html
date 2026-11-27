@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CA2</title>
+
+
+    <!-- Student Number: C22712031 -->
+    <!-- TU Code: TU856 -->
+  <script type="module" crossorigin src="/assets/index-BgAVZyhX.js"></script>
+</head>
+
+<body>
+    <!--------------------------- given ------------------------------>
+    <template id="shape-card-template">
+        <style>.card{aspect-ratio:1;border:var(--card-border) solid gray;width:100%;height:auto;transform-style:preserve-3d;transition:transform .6s;position:relative}.card-face-down{transform:rotateY(180deg)}.card-face-up{transform:rotateY(0)}.card-back,.card-front{backface-visibility:hidden;position:absolute}.card-back{transform:rotateY(180deg)}</style>
+        <div class="card card-face-down">    
+            <svg class="card-front" viewBox="0 0 100 100" height="100%" width="100%">
+                <polygon id="triangle" points="50,11 5,89 95,89" fill-opacity="0" />
+                <rect id="square" height="80" width="80" x="10" y="10" fill-opacity="0" />
+                <circle id="circle" r="40" cx="50" cy="50" fill-opacity="0" />
+            </svg>
+            <svg class="card-back" height="100%" width="100%" style="background-color: gray;">
+                <!-- I made the question mark a bit bigger on the gray card and balanced it with the size of the gray card -->
+                <text x="50%" y="55%" dominant-baseline="central" text-anchor="middle" font-size="180" fill="black">?</text>
+            </svg>
+        </div>
+    </template>
+
+
+    <!-- This is to display the 3X4 card shapes into a grid where four cards are placed in each of the three rows -->
+    <style>body{background:#f4f4f4;justify-content:center;align-items:center;min-height:100vh;margin:0;display:flex}.card-grid{grid-template-columns:repeat(4,1fr);gap:20px;width:min(90vw,1050px);margin:0 auto;display:grid}.is-hidden{display:none!important}.message{font-family:Arial,Helvetica,sans-serif;font-size:24px}.play-again-button{color:#6e2594;background-color:#ecd444;border:6px solid #6e2594;border-radius:12px;padding:14px 40px;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:700}.average-clicks-button{color:#14591d;background-color:#b6eea6;border:6px solid #14591d;border-radius:12px;padding:14px 40px;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:700}.average-clicks-display{text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:24px}#memoriaDialog{text-align:center;background-color:#e6e8e6;border:8px solid #191919;border-radius:40px;width:50%;margin-top:-10%;padding:20px;box-shadow:0 10px 15px #363636}h1{font-family:Arial,Helvetica,sans-serif;font-size:48px}.end-game-buttons{flex-wrap:wrap;justify-content:center;gap:12px;display:flex}</style>
+ 
+    <!-- The card rendering will be named as card-shape-game -->
+    <card-shape-game size="3x4">
+        <div class="card-grid"></div>
+        <div class="end-game-screen">
+            <dialog open id="memoriaDialog">
+                <h1>End of Memoria Game</h1> 
+                <p class="message"></p>
+                <!-- Combined the two buttons together so that it stays on the same line and displays in the center -->
+                <div class="end-game-buttons">
+                    <button type="button" class="play-again-button">Play Again</button>
+                    <button class="average-clicks-button">Show Average Clicks</button>
+                </div>
+                <!-- Displays the average clicks -->
+                <p class="average-clicks-display"></p>
+            </dialog>
+        </div>
+    </card-shape-game>
+</body>
+
+</html>
